@@ -18,7 +18,7 @@ All turns are instantaneous.
 
 ## (a) Implementation & Animation
 
-- **SwarmSimulation** class in `emergent_taxis.py`  
+- **SwarmSimulation** class in `taxis.py`  
 - Initializes *N* = 10 robots in a tight cluster (radius ≤ 0.5 around (–5,0)) so everyone starts fully connected.  
 - Every step:  
   1. **Connectivity & coherence**  
@@ -31,11 +31,18 @@ All turns are instantaneous.
 
 **Usage**  
 ```bash
-python emergent_taxis.py
+python taxis.py
 ```
 Snapshot every 5 steps, color = green (illuminated) or red (shadowed), dashed circles = avoidance radii, star = beacon.
 
 ![Emergent Taxis Animation](plots_task_1/emergent_taxis.gif)
+
+These two plots examine key swarm metrics - distance from beacon (measuring navigation success) and average distance to centroid (measuring swarm cohesion).
+
+![Average Distance To Beacon ](plots_task_1/plot_part_b.png)
+![Cohesion Metrics Over 20 Independent Runs](plots_task_1/plot_part_c.png)
+
+
 ---
 # Exercise 2: Rock–Paper–Scissors with Degradation
 
@@ -69,6 +76,11 @@ Snapshot every 5 steps, color = green (illuminated) or red (shadowed), dashed ci
   Repeatedly applies `step_rps` for *T* steps starting from `X0`, returns a `(T × 3)` array.
 - **`plot_trajectory(traj, title, burn_in)`**  
   Plots the time series of X₁, X₂, X₃, optionally shading the first `burn_in` steps to show transient behavior.
+
+  The first plots shows the initial dynamics:
+
+  ![Initial Dynamics](plots_task_2/initial_kp=1.50_kd=1.50.png)
+
 
 ---
 
@@ -113,8 +125,9 @@ Keeping growth rates and **KP = 0.50** fixed, we vary **KD** across five values:
 </details>
 
 > **Why it changes:**  
-> - **Low KD (weak cleanup):** toxins linger → next strain cannot recover → one strain dominates.  
-> - **High KD (strong cleanup):** toxins vanish too fast → oscillations damp out → populations settle near 1/3 each.
+> - **Low KD (1.0):** Extinction - toxins linger too long
+> - **Medium KD (2.0):** Stable, sustained oscillations with some natural variation
+> - **High KD (2.5, 3.0):** Very regular, large-amplitude oscillations - like a perfect pendulum
 
 ---
 
