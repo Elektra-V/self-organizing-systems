@@ -34,14 +34,22 @@ All turns are instantaneous.
 python taxis.py
 ```
 Snapshot every 5 steps, color = green (illuminated) or red (shadowed), dashed circles = avoidance radii, star = beacon.
+<details>
+<summary> View "Emergent taxis" </summary>
 
 ![Emergent Taxis Animation](plots_task_1/emergent_taxis.gif)
 
+</details>
+
 These two plots examine key swarm metrics - distance from beacon (measuring navigation success) and average distance to centroid (measuring swarm cohesion).
+
+<details>
+<summary> View "Plots for swarm metrics" </summary>
 
 ![Average Distance To Beacon ](plots_task_1/plot_part_b.png)
 ![Cohesion Metrics Over 20 Independent Runs](plots_task_1/plot_part_c.png)
 
+</details>
 
 ---
 # Exercise 2: Rock–Paper–Scissors with Degradation
@@ -79,7 +87,12 @@ These two plots examine key swarm metrics - distance from beacon (measuring navi
 
   The first plots shows the initial dynamics:
 
+  <details>
+  <summary> View "Initial dynamics" plot </summary>
+
   ![Initial Dynamics](plots_task_2/initial_kp=1.50_kd=1.50.png)
+
+  </details>
 
 
 ---
